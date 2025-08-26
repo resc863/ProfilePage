@@ -22,6 +22,7 @@ class Settings { constructor(){ if(Settings.instance) return Settings.instance; 
   const repoSort = document.getElementById('repoSort');
   const themeToggle = document.getElementById('themeToggle');
   const yearEl = document.getElementById('year');
+  const contribImg = document.getElementById('contribImg');
 
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -45,6 +46,37 @@ class Settings { constructor(){ if(Settings.instance) return Settings.instance; 
     themeToggle.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       setTheme(current === 'dark' ? 'light' : 'dark');
+      // Update fallback contributions colors on theme change
+      if (contribImg && contribImg.dataset.fallback === '1') {
+        setContribFallbackSrc();
+      }
+    });
+  }
+
+  // Contributions: fallback when direct SVG not shown
+  function setContribFallbackSrc() {
+    // Use ghchart (GitHub contribution chart as PNG)
+    // color param = base color of filled squares; pick theme-aware hues
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const color = isDark ? '38bdf8' : '0ea5e9';
+    const bg = isDark ? '0b1220' : 'ffffff';
+    const url = `https://ghchart.rshah.org/${color}/${encodeURIComponent(GITHUB_USER)}`;
+    // Note: ghchart ignores bg; if needed, we can wrap with container bg.
+    contribImg.src = url;
+    contribImg.alt = 'GitHub Contributions Chart (fallback)';
+    contribImg.classList.add('no-invert');
+    contribImg.dataset.fallback = '1';
+  }
+
+  if (contribImg) {
+    // Some networks/browsers may block the contributions endpoint or return an HTML page (rendered as broken image/X)
+    contribImg.addEventListener('error', () => {
+      setContribFallbackSrc();
+    }, { once: true });
+    // If it loaded but looks like a broken box due to CSP, still allow manual toggle to fallback via contextmenu
+    contribImg.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      setContribFallbackSrc();
     });
   }
 

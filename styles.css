@@ -118,8 +118,9 @@ p { color: var(--muted); margin: 0 0 10px; }
 
 /* Contributions */
 .contrib { border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--card); overflow: auto; }
-.contrib img { width: 100%; height: auto; display: block; }
 [data-theme="dark"] .contrib img { filter: invert(0.92) hue-rotate(180deg) contrast(0.98); }
+.contrib img { width: 100%; height: auto; display: block; }
+.contrib img.no-invert { filter: none !important; }
 
 .status { color: var(--muted); margin-top: 8px; }
 
