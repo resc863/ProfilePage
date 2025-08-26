@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>resc863 · 인터랙티브 소개</title>
+    <meta name="description" content="GitHub Pages용 인터랙티브 자기소개 페이지">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://api.github.com" crossorigin>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14'>🐙</text></svg>">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0ea5e9">
+</head>
+<body>
+    <header class="container header">
+        <a class="brand" href="https://github.com/resc863" target="_blank" rel="noopener noreferrer">@resc863</a>
+        <button id="themeToggle" class="btn btn-ghost" aria-label="테마 전환">🌓</button>
+    </header>
+
+    <main class="container">
+        <section id="about" class="section hero">
+            <div class="hero__text">
+                <h1 class="hero__title">안녕하세요, resc863 입니다 👋</h1>
+                <p class="hero__subtitle">웹과 오픈소스를 좋아하는 개발자. 여기서 제 GitHub 활동과 프로젝트를 한눈에 볼 수 있어요.</p>
+                <div class="hero__actions">
+                    <a class="btn" href="https://github.com/resc863" target="_blank" rel="noopener noreferrer">GitHub 방문</a>
+                    <a class="btn btn-secondary" href="#repos">프로젝트 보기</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contributions" class="section">
+            <h2>기여 기록</h2>
+            <p class="muted">최근 1년 간의 GitHub 활동입니다.</p>
+            <div class="contrib">
+                <!-- GitHub가 제공하는 공식 SVG 캘린더를 이미지로 임베드 (CORS 문제 없음) -->
+                <img id="contribImg" loading="lazy" alt="GitHub Contributions Graph" src="https://github.com/users/resc863/contributions" />
+            </div>
+        </section>
+
+        <section id="repos" class="section">
+            <div class="section__header">
+                <h2>리포지토리</h2>
+                <div class="repo-controls">
+                    <input id="repoSearch" class="input" type="search" placeholder="이름/설명으로 검색" aria-label="리포지토리 검색">
+                    <select id="repoSort" class="select" aria-label="정렬">
+                        <option value="updated">최근 업데이트순</option>
+                        <option value="stars">별(★) 많은순</option>
+                        <option value="name">이름순</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="repoStatus" class="status">리포지토리를 불러오는 중…</div>
+            <div id="repoGrid" class="grid"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© <span id="year"></span> resc863 · GitHub Pages</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
